@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "TradeIntel — Multi-Asset AI Trading & Screening Assistant",
+  "version": "1.0.5",
+  "description": "Real-time technical indicators, multi-agent AI consensus, smart screening, broker overlay with auto-fill, real-time watchlist alerts, historical backtest, and natural language screener for IDX, US Stocks, Crypto, and Gold.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "alarms",
+    "activeTab",
+    "scripting",
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "*://*.tradingview.com/*",
+    "*://*.binance.com/*",
+    "*://*.indodax.com/*",
+    "*://*.stockbit.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://localhost:* http://127.0.0.1:* https://symbol-search.tradingview.com https://scanner.tradingview.com"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TradeIntel Screener"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.tradingview.com/*",
+        "*://*.binance.com/*",
+        "*://*.indodax.com/*",
+        "*://*.stockbit.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
